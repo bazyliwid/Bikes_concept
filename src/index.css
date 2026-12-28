@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography — exact Go Girl editorial stack */
+  --font-hero: "Archivo", Impact, sans-serif;
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-editorial: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-ui: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: "Lato", system-ui, -apple-system, sans-serif;
+
+  /* Color system — crisp pure white + calm, natural light purple (jasny fiolet) only on selected sections */
+  --color-canvas: #ffffff;
+  --color-lilac-tint: #f6f3fa;
+  --color-lilac-section: #e2d9f0;
+  --color-lilac-deep: #d5c8ea;
+  --color-plum-accent: #6c5199;
+  --color-plum-dark: #4f3878;
+  --color-ink: #18181d;
+  --color-ink-soft: #3a3944;
+  --color-ink-muted: #666473;
+  --color-hairline: #e6e3ec;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-editorial);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-plum-dark);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Go Girl–style stretched vertical rhythm */
+.gg-section {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.gg-hero-title {
+  font-family: var(--font-hero);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.93;
+  letter-spacing: -0.01em;
+}
+
+.gg-display-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 0.96;
+}

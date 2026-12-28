@@ -1,0 +1,19 @@
+# Dependencies and local build artifacts
+node_modules
+dist
+.git
+.gitignore
+.DS_Store
+*.log
+*.local
+.env
+.env.*
+
+# Exclude raw high-resolution source folders (web-optimized copies live in public/)
+Pictures_website
+Height_gradients_tour
+Panoramic_main_picture.jpeg
+Tour_guide.jpeg
+
+# Docs
+README.md
