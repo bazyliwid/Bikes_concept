@@ -12,7 +12,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[min(100vh,920px)] w-full flex-col justify-between overflow-hidden bg-ink pt-16 text-white"
+      className="relative flex min-h-[min(100vh,920px)] w-full flex-col justify-between overflow-hidden bg-ink pt-20 text-white lg:pt-[88px]"
     >
       {/* Full-bleed panoramic photograph — natural scrim preserves sky, hills and lake */}
       <img

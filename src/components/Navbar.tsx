@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { tripData } from '../data/trip';
 
 const navLinks = [
   { id: 'o-wyprawie', href: '#o-wyprawie', label: 'O wyprawie' },
@@ -56,12 +57,26 @@ export function Navbar() {
           : 'bg-lilac-section/96 text-ink backdrop-blur-xs'
       }`}
     >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3.5 sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-2.5 sm:px-6 sm:py-3 lg:px-10">
         <a
           href="#top"
-          className="shrink-0 font-display text-[22px] tracking-[0.08em] text-ink uppercase transition-opacity hover:opacity-75 sm:text-[26px]"
+          aria-label={`${tripData.brandName} — ${tripData.title}`}
+          className="group flex shrink-0 items-center gap-3 transition-opacity hover:opacity-85 sm:gap-4"
         >
-          Beskidy <span className="text-plum-dark">&amp;</span> Velo Soła
+          <img
+            src={tripData.brandLogo}
+            alt={tripData.brandName}
+            width={640}
+            height={426}
+            className="h-[52px] w-auto object-contain sm:h-[60px] lg:h-[64px]"
+          />
+          <span
+            aria-hidden="true"
+            className="h-8 w-px bg-plum-dark/25 sm:h-9 lg:hidden xl:block"
+          />
+          <span className="font-display text-[19px] tracking-[0.08em] text-ink uppercase sm:text-[23px] lg:hidden xl:inline xl:text-[25px]">
+            Beskidy <span className="text-plum-dark">&amp;</span> Velo Soła
+          </span>
         </a>
 
         <nav aria-label="Nawigacja główna" className="hidden items-center gap-6 lg:flex xl:gap-7">

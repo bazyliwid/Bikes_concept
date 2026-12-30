@@ -1,6 +1,8 @@
 import type { TripData } from '../types/trip';
 
 export const tripData: TripData = {
+  brandName: 'ArtVELO',
+  brandLogo: '/images/logo-artvelo.png',
   slug: 'beskidy-velo-sola',
   regionTag: 'BESKIDY • POLSKA',
   title: 'Beskidy & Velo Soła',

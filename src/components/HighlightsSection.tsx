@@ -15,7 +15,7 @@ export function HighlightsSection() {
   return (
     <section
       id="co-cie-czeka"
-      className="flex min-h-[min(64vh,640px)] w-full scroll-mt-16 flex-col justify-center bg-lilac-section py-20 lg:py-28"
+      className="flex min-h-[min(64vh,640px)] w-full scroll-mt-20 flex-col justify-center bg-lilac-section py-20 lg:scroll-mt-[88px] lg:py-28"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
         {/* Centered Bebas Neue 75px heading — exact Go Girl #1a6d30db proportion */}

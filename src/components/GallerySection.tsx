@@ -49,7 +49,7 @@ export function GallerySection() {
   const activePhoto = activeIndex !== null ? photos[activeIndex] : null;
 
   return (
-    <section id="galeria" className="scroll-mt-16 bg-white pt-20 pb-4 lg:pt-28">
+    <section id="galeria" className="scroll-mt-20 bg-white pt-20 pb-4 lg:scroll-mt-[88px] lg:pt-28">
       {/* Editorial header matching Go Girl's "TAK BYŁO NA OSTATNIEJ EDYCJI" */}
       <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-6 lg:px-10 lg:pb-12">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">

@@ -36,7 +36,7 @@ export function ProgramTimelineSection({
   }, [zoomedElevation]);
 
   return (
-    <section id="program" className="gg-section scroll-mt-16 bg-white">
+    <section id="program" className="gg-section scroll-mt-20 bg-white lg:scroll-mt-[88px]">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
         {/* Go Girl–aligned program header + expand/collapse controls */}
         <div className="flex flex-col justify-between gap-6 border-b border-ink pb-8 md:flex-row md:items-end">
@@ -81,7 +81,7 @@ export function ProgramTimelineSection({
               <li
                 key={day.dayNumber}
                 id={`dzien-${day.dayNumber}`}
-                className={`relative grid scroll-mt-24 grid-cols-[36px_minmax(0,1fr)] gap-x-4 pb-10 sm:gap-x-5 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] lg:gap-x-10 lg:pb-16 ${
+                className={`relative grid scroll-mt-28 grid-cols-[36px_minmax(0,1fr)] gap-x-4 pb-10 sm:gap-x-5 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] lg:gap-x-10 lg:pb-16 ${
                   isLast ? 'pb-0 sm:pb-0 lg:pb-0' : ''
                 }`}
               >
@@ -346,7 +346,7 @@ export function ProgramTimelineSection({
         {/* Daily Hourly Rhythm Timeline (=> dni / czas) — crisp pure white block with hairline frame */}
         <div
           id="rytm-dnia"
-          className="mt-16 scroll-mt-24 border-t-2 border-ink pt-12 lg:mt-24 lg:pt-14"
+          className="mt-16 scroll-mt-28 border-t-2 border-ink pt-12 lg:mt-24 lg:pt-14"
         >
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>

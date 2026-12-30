@@ -81,7 +81,7 @@ export function BookingSection() {
   };
 
   return (
-    <section id="rezerwacja" className="gg-section scroll-mt-16 bg-white">
+    <section id="rezerwacja" className="gg-section scroll-mt-20 bg-white lg:scroll-mt-[88px]">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
         {/* Go Girl–aligned header: ZAREZERWUJ + TY JEŹDZISZ NA ROWERZE – MY OGARNIAMY CAŁĄ RESZTĘ */}
         <div className="mx-auto max-w-3xl text-center">

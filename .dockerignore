@@ -12,6 +12,7 @@ dist
 # Exclude raw high-resolution source folders (web-optimized copies live in public/)
 Pictures_website
 Height_gradients_tour
+LOGO.jpeg
 Panoramic_main_picture.jpeg
 Tour_guide.jpeg
 

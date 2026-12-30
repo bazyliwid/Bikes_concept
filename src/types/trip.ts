@@ -78,6 +78,8 @@ export interface FaqItem {
 }
 
 export interface TripData {
+  brandName: string;
+  brandLogo: string;
   slug: string;
   regionTag: string;
   title: string;

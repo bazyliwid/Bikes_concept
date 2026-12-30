@@ -4,7 +4,7 @@ export function TourGuideSection() {
   const { guide } = tripData;
 
   return (
-    <section id="przewodnik" className="gg-section scroll-mt-16 bg-lilac-section">
+    <section id="przewodnik" className="gg-section scroll-mt-20 bg-lilac-section lg:scroll-mt-[88px]">
       <div className="mx-auto max-w-[1140px] px-6 lg:px-10">
         {/* Centered Bebas Neue heading & light intro — matches Go Girl #42fcf14d */}
         <div className="mx-auto max-w-2xl text-center">

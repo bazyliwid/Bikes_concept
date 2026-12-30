@@ -48,7 +48,7 @@ export function AttractionsConceptSection() {
   return (
     <div className="bg-white">
       {/* Koncepcja i Noclegi — Pure white alternating after lilac RouteMap, mirrors Go Girl's interactive flip-boxes */}
-      <section id="koncepcja" className="gg-section scroll-mt-16 bg-white">
+      <section id="koncepcja" className="gg-section scroll-mt-20 bg-white lg:scroll-mt-[88px]">
         <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
           <div className="min-w-0 lg:col-span-5">
             <h2 className="gg-display-title text-[3rem] text-ink sm:text-[4.5rem]">
@@ -133,7 +133,7 @@ export function AttractionsConceptSection() {
       </section>
 
       {/* Attractions Showcase — Pure White with clean editorial divider */}
-      <section id="atrakcje" className="scroll-mt-16 border-t border-hairline bg-white py-20 lg:py-28">
+      <section id="atrakcje" className="scroll-mt-20 border-t border-hairline bg-white py-20 lg:scroll-mt-[88px] lg:py-28">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-6 border-b border-hairline pb-10 md:flex-row md:items-end">
             <h2 className="gg-display-title text-[3rem] text-ink sm:text-[4.4rem]">

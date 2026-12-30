@@ -12,7 +12,7 @@ export function FaqSection() {
   };
 
   return (
-    <section id="faq" className="gg-section scroll-mt-16 bg-lilac-section">
+    <section id="faq" className="gg-section scroll-mt-20 bg-lilac-section lg:scroll-mt-[88px]">
       {/* Mirrors Go Girl #b59fab5: asymmetric 32% / 68% horizontal split on colored band */}
       <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">

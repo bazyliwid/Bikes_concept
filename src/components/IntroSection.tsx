@@ -2,7 +2,7 @@ import { tripData } from '../data/trip';
 
 export function IntroSection() {
   return (
-    <section id="o-wyprawie" className="gg-section scroll-mt-16 bg-white">
+    <section id="o-wyprawie" className="gg-section scroll-mt-20 bg-white lg:scroll-mt-[88px]">
       <div className="mx-auto max-w-[1140px] px-6 lg:px-10">
         {/* Centered editorial statement — matches Go Girl #19a6d46 (Montserrat 25px centered) */}
         <div className="mx-auto max-w-[920px] space-y-2.5 text-center font-editorial text-[19px] leading-[1.52] font-normal text-ink sm:text-[23px] lg:text-[25px] lg:leading-[1.45]">
