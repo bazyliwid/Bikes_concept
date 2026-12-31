@@ -49,14 +49,17 @@ export function GallerySection() {
   const activePhoto = activeIndex !== null ? photos[activeIndex] : null;
 
   return (
-    <section id="galeria" className="scroll-mt-20 bg-white pt-20 pb-4 lg:scroll-mt-[88px] lg:pt-28">
+    <section
+      id="galeria"
+      className="scroll-mt-[84px] bg-white pt-20 pb-4 sm:scroll-mt-[96px] lg:scroll-mt-[106px] lg:pt-28"
+    >
       {/* Editorial header matching Go Girl's "TAK BYŁO NA OSTATNIEJ EDYCJI" */}
       <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-6 lg:px-10 lg:pb-12">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h2 className="gg-display-title text-[3.2rem] text-ink sm:text-[4.6rem]">
+          <h2 className="gg-display-title text-[3.3rem] text-ink sm:text-[4.7rem]">
             Galeria z trasy
           </h2>
-          <p className="max-w-md font-editorial text-[15px] leading-relaxed font-light text-ink-muted sm:text-[16px]">
+          <p className="max-w-md font-editorial text-[16px] leading-relaxed font-normal text-ink-soft sm:text-[17px]">
             Kadry z beskidzkich etapów: Velo Soła, Ustroń, Zameczek w Wiśle Czarnem, Żywiec i górskie
             przełęcze. Kliknij zdjęcie, aby otworzyć pełny podgląd.
           </p>
@@ -80,12 +83,12 @@ export function GallerySection() {
               className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
             {/* Go Girl #c0be073 hover overlay: darkens to rgba(0,0,0,0.5) & fades in caption */}
-            <div className="absolute inset-0 flex flex-col justify-end bg-black/0 p-5 text-white transition-colors duration-500 group-hover:bg-black/52 group-focus-visible:bg-black/52">
+            <div className="absolute inset-0 flex flex-col justify-end bg-black/0 p-5 text-white transition-colors duration-500 group-hover:bg-black/58 group-focus-visible:bg-black/58">
               <div className="translate-y-2 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                <p className="font-ui text-[11px] font-semibold tracking-[0.16em] text-lilac-section uppercase">
+                <p className="font-ui text-[12px] font-semibold tracking-[0.14em] text-lilac-section uppercase">
                   {photo.location}
                 </p>
-                <p className="mt-1 font-editorial text-[14px] leading-snug font-normal text-white">
+                <p className="mt-1 font-editorial text-[15px] leading-snug font-normal text-white">
                   {photo.caption}
                 </p>
               </div>
@@ -108,9 +111,9 @@ export function GallerySection() {
             onClick={(e) => e.stopPropagation()}
             className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4"
           >
-            <p className="font-ui text-xs font-medium tracking-[0.16em] text-white/75 uppercase">
+            <p className="font-ui text-[14px] font-medium tracking-[0.14em] text-white/90 uppercase">
               {String(activeIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
-              <span className="mx-2.5 text-white/35">•</span>
+              <span className="mx-2.5 text-white/45">•</span>
               <span className="text-lilac-section">{activePhoto.location}</span>
             </p>
             <button
@@ -166,10 +169,10 @@ export function GallerySection() {
             onClick={(e) => e.stopPropagation()}
             className="mx-auto w-full max-w-3xl text-center"
           >
-            <p className="font-editorial text-sm font-light text-white/90 sm:text-base">
+            <p className="font-editorial text-[15px] font-normal text-white/95 sm:text-[17px]">
               {activePhoto.caption}
             </p>
-            <p className="mt-1.5 hidden font-ui text-[11px] tracking-[0.12em] text-white/45 uppercase sm:block">
+            <p className="mt-1.5 hidden font-ui text-[12px] tracking-[0.1em] text-white/70 uppercase sm:block">
               Nawigacja klawiaturą: ← / → oraz ESC
             </p>
           </div>

@@ -81,14 +81,17 @@ export function BookingSection() {
   };
 
   return (
-    <section id="rezerwacja" className="gg-section scroll-mt-20 bg-white lg:scroll-mt-[88px]">
+    <section
+      id="rezerwacja"
+      className="gg-section scroll-mt-[84px] bg-white sm:scroll-mt-[96px] lg:scroll-mt-[106px]"
+    >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
         {/* Go Girl–aligned header: ZAREZERWUJ + TY JEŹDZISZ NA ROWERZE – MY OGARNIAMY CAŁĄ RESZTĘ */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="gg-display-title text-[3.4rem] text-ink sm:text-[4.8rem]">
+          <h2 className="gg-display-title text-[3.5rem] text-ink sm:text-[4.8rem]">
             Zarezerwuj miejsce
           </h2>
-          <p className="mt-2 font-editorial text-[17px] font-light tracking-[0.06em] text-ink-muted uppercase sm:text-[20px]">
+          <p className="mt-2 font-editorial text-[18px] font-normal tracking-[0.05em] text-ink-muted uppercase sm:text-[20px]">
             Ty jeździsz na rowerze – my ogarniamy całą resztę
           </p>
         </div>
@@ -100,53 +103,57 @@ export function BookingSection() {
               {/* Go Girl diagonal corner ribbon (.elementor-ribbon-inner) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-9 -right-11 w-52 rotate-45 bg-lilac-section py-1.5 text-center font-ui text-[10px] font-semibold tracking-[0.1em] text-ink uppercase"
+                className="pointer-events-none absolute top-9 -right-12 w-56 rotate-45 bg-lilac-section py-1.5 text-center font-ui text-[11px] font-semibold tracking-[0.08em] text-ink uppercase"
               >
                 {tripData.availabilityLabel}
               </div>
 
               <div className="border-b border-hairline px-6 pt-9 pb-8 text-center sm:px-8">
-                <p className="font-ui text-xs font-semibold tracking-[0.16em] text-plum-dark uppercase">
+                <p className="font-ui text-[13px] font-semibold tracking-[0.14em] text-plum-dark uppercase">
                   {tripData.dateRange}
                 </p>
 
                 <div className="mt-4 flex items-start justify-center gap-1.5">
-                  <span className="font-hero text-[3.5rem] leading-none font-black tracking-tight text-ink sm:text-[4.2rem]">
+                  <span className="font-hero text-[3.6rem] leading-none font-black tracking-tight text-ink sm:text-[4.3rem]">
                     {tripData.pricePln.toLocaleString('pl-PL')}
                   </span>
                   <span className="mt-1 font-display text-3xl text-ink">zł</span>
                 </div>
 
-                <p className="mt-2 font-display text-[21px] tracking-[0.06em] text-ink-soft uppercase">
+                <p className="mt-2 font-display text-[22px] tracking-[0.06em] text-ink-soft uppercase">
                   {tripData.durationSummary}
                 </p>
-                <p className="mt-1 font-editorial text-[13px] font-light text-ink-muted">
-                  Opcjonalny bus z Warszawy: +{tripData.optionalBusPln} zł • Grupa {tripData.groupSize}
+                <p className="mt-1.5 text-balance font-editorial text-[14px] font-normal text-ink-muted">
+                  <span className="whitespace-nowrap">
+                    Opcjonalny bus z&nbsp;Warszawy: +{tripData.optionalBusPln}&nbsp;zł
+                  </span>
+                  <span className="mx-1.5">•</span>
+                  <span className="whitespace-nowrap">Grupa {tripData.groupSize}</span>
                 </p>
               </div>
 
               {/* Cena obejmuje */}
               <div className="px-6 py-7 sm:px-8">
-                <h3 className="font-hero text-[17px] font-extrabold tracking-[0.04em] text-ink uppercase">
+                <h3 className="font-hero text-[18px] font-extrabold tracking-[0.04em] text-ink uppercase">
                   Cena wycieczki obejmuje
                 </h3>
-                <ul className="mt-4 divide-y divide-hairline font-editorial text-[14px] leading-relaxed font-normal text-ink-soft">
+                <ul className="mt-4 divide-y divide-hairline font-editorial text-[15px] leading-relaxed font-normal text-ink-soft">
                   {tripData.included.map((item) => (
                     <li key={item} className="flex items-start gap-3 py-3">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-plum-dark" />
+                      <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-plum-dark" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
                 {/* Cena NIE obejmuje */}
-                <h3 className="mt-8 border-t border-hairline pt-7 font-hero text-[17px] font-extrabold tracking-[0.04em] text-ink uppercase">
+                <h3 className="mt-8 border-t border-hairline pt-7 font-hero text-[18px] font-extrabold tracking-[0.04em] text-ink uppercase">
                   Cena nie obejmuje
                 </h3>
-                <ul className="mt-4 space-y-2.5 font-editorial text-[14px] leading-relaxed font-light text-ink-muted">
+                <ul className="mt-4 space-y-2.5 font-editorial text-[15px] leading-relaxed font-normal text-ink-soft">
                   {tripData.notIncluded.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <Minus className="mt-1 h-4 w-4 shrink-0 text-ink-muted" />
+                      <Minus className="mt-1 h-4.5 w-4.5 shrink-0 text-ink-muted" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -165,7 +172,7 @@ export function BookingSection() {
                 <h3 className="mt-5 font-hero text-3xl font-extrabold text-ink uppercase">
                   Dziękujemy za zgłoszenie!
                 </h3>
-                <p className="mt-3 font-editorial text-[16px] leading-relaxed font-light text-ink-soft">
+                <p className="mt-3 font-editorial text-[16px] leading-relaxed font-normal text-ink-soft">
                   Twoje wstępne zapytanie na wyprawę{' '}
                   <strong className="font-semibold text-ink">{tripData.title}</strong> ({tripData.dateRange})
                   zostało zapisane w formularzu demonstracyjnym. Poniżej podsumowanie wybranych opcji:
@@ -212,7 +219,7 @@ export function BookingSection() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="mt-8 bg-ink px-7 py-3.5 font-hero text-[14px] font-extrabold tracking-[0.1em] text-white uppercase transition-colors hover:bg-plum-dark"
+                  className="mt-8 bg-ink px-7 py-3.5 font-hero text-[15px] font-extrabold tracking-[0.08em] text-white uppercase transition-colors hover:bg-plum-dark"
                 >
                   Wyślij kolejne zapytanie
                 </button>
@@ -223,7 +230,7 @@ export function BookingSection() {
                   <h3 className="font-hero text-2xl font-extrabold text-ink uppercase sm:text-[28px]">
                     Formularz zgłoszeniowy
                   </h3>
-                  <p className="mt-1 font-editorial text-[14px] font-light text-ink-muted">
+                  <p className="mt-1 font-editorial text-[15px] font-normal text-ink-soft">
                     Wypełnij krótkie zgłoszenie — potwierdzimy dostępność miejsc i prześlemy
                     szczegóły organizacyjne.
                   </p>
@@ -233,7 +240,7 @@ export function BookingSection() {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="booking-name"
-                      className="block font-ui text-xs font-semibold tracking-[0.1em] text-ink uppercase"
+                      className="block font-ui text-[13px] font-semibold tracking-[0.08em] text-ink uppercase"
                     >
                       Imię i nazwisko *
                     </label>
@@ -248,17 +255,19 @@ export function BookingSection() {
                       }}
                       placeholder="np. Anna Kowalska"
                       aria-invalid={Boolean(errors.fullName)}
-                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-plum-dark focus:outline-none"
+                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[16px] text-ink placeholder:text-ink-muted/70 focus:border-plum-dark focus:outline-none"
                     />
                     {errors.fullName && (
-                      <p className="mt-1.5 font-ui text-xs text-red-700">{errors.fullName}</p>
+                      <p className="mt-1.5 font-ui text-[13px] font-medium text-red-700">
+                        {errors.fullName}
+                      </p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="booking-email"
-                      className="block font-ui text-xs font-semibold tracking-[0.1em] text-ink uppercase"
+                      className="block font-ui text-[13px] font-semibold tracking-[0.08em] text-ink uppercase"
                     >
                       Adres e-mail *
                     </label>
@@ -273,17 +282,19 @@ export function BookingSection() {
                       }}
                       placeholder="anna@przyklad.pl"
                       aria-invalid={Boolean(errors.email)}
-                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-plum-dark focus:outline-none"
+                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[16px] text-ink placeholder:text-ink-muted/70 focus:border-plum-dark focus:outline-none"
                     />
                     {errors.email && (
-                      <p className="mt-1.5 font-ui text-xs text-red-700">{errors.email}</p>
+                      <p className="mt-1.5 font-ui text-[13px] font-medium text-red-700">
+                        {errors.email}
+                      </p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="booking-phone"
-                      className="block font-ui text-xs font-semibold tracking-[0.1em] text-ink uppercase"
+                      className="block font-ui text-[13px] font-semibold tracking-[0.08em] text-ink uppercase"
                     >
                       Telefon kontaktowy *
                     </label>
@@ -298,17 +309,19 @@ export function BookingSection() {
                       }}
                       placeholder="+48 500 000 000"
                       aria-invalid={Boolean(errors.phone)}
-                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-plum-dark focus:outline-none"
+                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[16px] text-ink placeholder:text-ink-muted/70 focus:border-plum-dark focus:outline-none"
                     />
                     {errors.phone && (
-                      <p className="mt-1.5 font-ui text-xs text-red-700">{errors.phone}</p>
+                      <p className="mt-1.5 font-ui text-[13px] font-medium text-red-700">
+                        {errors.phone}
+                      </p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="booking-participants"
-                      className="block font-ui text-xs font-semibold tracking-[0.1em] text-ink uppercase"
+                      className="block font-ui text-[13px] font-semibold tracking-[0.08em] text-ink uppercase"
                     >
                       Liczba osób
                     </label>
@@ -318,7 +331,7 @@ export function BookingSection() {
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, participants: Number(e.target.value) }))
                       }
-                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[15px] text-ink focus:border-plum-dark focus:outline-none"
+                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[16px] text-ink focus:border-plum-dark focus:outline-none"
                     >
                       {[1, 2, 3, 4].map((count) => (
                         <option key={count} value={count}>
@@ -331,7 +344,7 @@ export function BookingSection() {
                   <div>
                     <label
                       htmlFor="booking-bike"
-                      className="block font-ui text-xs font-semibold tracking-[0.1em] text-ink uppercase"
+                      className="block font-ui text-[13px] font-semibold tracking-[0.08em] text-ink uppercase"
                     >
                       Rodzaj roweru
                     </label>
@@ -339,7 +352,7 @@ export function BookingSection() {
                       id="booking-bike"
                       value={form.bikeType}
                       onChange={(e) => setForm((prev) => ({ ...prev, bikeType: e.target.value }))}
-                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[15px] text-ink focus:border-plum-dark focus:outline-none"
+                      className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[16px] text-ink focus:border-plum-dark focus:outline-none"
                     >
                       {bikeOptions.map((opt) => (
                         <option key={opt} value={opt}>
@@ -352,7 +365,7 @@ export function BookingSection() {
 
                 {/* Transport toggle */}
                 <fieldset>
-                  <legend className="font-ui text-xs font-semibold tracking-[0.1em] text-ink uppercase">
+                  <legend className="font-ui text-[13px] font-semibold tracking-[0.08em] text-ink uppercase">
                     Opcja dojazdu
                   </legend>
                   <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
@@ -363,7 +376,7 @@ export function BookingSection() {
                           : 'border-ink/25 bg-white text-ink hover:border-ink'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5 font-editorial text-[14px]">
+                      <span className="flex items-center gap-2.5 font-editorial text-[15px]">
                         <input
                           type="radio"
                           name="transport"
@@ -374,7 +387,7 @@ export function BookingSection() {
                         />
                         Dojazd własny
                       </span>
-                      <span className="font-ui text-xs font-semibold">0 zł</span>
+                      <span className="font-ui text-[13px] font-semibold">0&nbsp;zł</span>
                     </label>
 
                     <label
@@ -384,7 +397,7 @@ export function BookingSection() {
                           : 'border-ink/25 bg-white text-ink hover:border-ink'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5 font-editorial text-[14px]">
+                      <span className="flex items-center gap-2.5 font-editorial text-[15px]">
                         <input
                           type="radio"
                           name="transport"
@@ -395,8 +408,8 @@ export function BookingSection() {
                         />
                         Bus z Warszawy
                       </span>
-                      <span className="font-ui text-xs font-semibold">
-                        +{tripData.optionalBusPln} zł / os.
+                      <span className="font-ui text-[13px] font-semibold">
+                        +{tripData.optionalBusPln}&nbsp;zł / os.
                       </span>
                     </label>
                   </div>
@@ -406,7 +419,7 @@ export function BookingSection() {
                 <div>
                   <label
                     htmlFor="booking-notes"
-                    className="block font-ui text-xs font-semibold tracking-[0.1em] text-ink uppercase"
+                    className="block font-ui text-[13px] font-semibold tracking-[0.08em] text-ink uppercase"
                   >
                     Dodatkowe uwagi (opcjonalnie)
                   </label>
@@ -416,13 +429,13 @@ export function BookingSection() {
                     value={form.notes}
                     onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
                     placeholder="Np. preferencje żywieniowe, pokój 1-osobowy, pytania o transport roweru..."
-                    className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[15px] text-ink placeholder:text-ink-muted/60 focus:border-plum-dark focus:outline-none"
+                    className="mt-2 w-full border border-ink/25 bg-white px-4 py-3 font-editorial text-[16px] text-ink placeholder:text-ink-muted/70 focus:border-plum-dark focus:outline-none"
                   />
                 </div>
 
                 {/* Consent checkbox */}
                 <div>
-                  <label className="flex cursor-pointer items-start gap-3 font-editorial text-[13px] leading-relaxed font-light text-ink-soft">
+                  <label className="flex cursor-pointer items-start gap-3 font-editorial text-[14px] leading-relaxed font-normal text-ink-soft">
                     <input
                       type="checkbox"
                       checked={form.consent}
@@ -430,7 +443,7 @@ export function BookingSection() {
                         setForm((prev) => ({ ...prev, consent: e.target.checked }));
                         if (errors.consent) setErrors((prev) => ({ ...prev, consent: undefined }));
                       }}
-                      className="mt-1 h-4 w-4 shrink-0 accent-plum-dark"
+                      className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-plum-dark"
                     />
                     <span>
                       Wyrażam zgodę na kontakt w sprawie rezerwacji miejsc i organizacji wyprawy
@@ -438,19 +451,21 @@ export function BookingSection() {
                     </span>
                   </label>
                   {errors.consent && (
-                    <p className="mt-1.5 font-ui text-xs text-red-700">{errors.consent}</p>
+                    <p className="mt-1.5 font-ui text-[13px] font-medium text-red-700">
+                      {errors.consent}
+                    </p>
                   )}
                 </div>
 
                 {/* Live Total + Sharp Go Girl CTA Button */}
                 <div className="flex flex-col justify-between gap-4 border-t border-hairline pt-6 sm:flex-row sm:items-center">
                   <div>
-                    <p className="font-ui text-[11px] font-semibold tracking-[0.12em] text-ink-muted uppercase">
+                    <p className="font-ui text-[12px] font-semibold tracking-[0.1em] text-ink-muted uppercase">
                       Szacunkowa suma ({form.participants}{' '}
                       {form.participants === 1 ? 'osoba' : 'osoby'})
                     </p>
-                    <p className="font-hero text-3xl font-black text-ink">
-                      {totalPrice.toLocaleString('pl-PL')} zł
+                    <p className="font-hero text-[32px] leading-tight font-black text-ink">
+                      {totalPrice.toLocaleString('pl-PL')}&nbsp;zł
                     </p>
                   </div>
 

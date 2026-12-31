@@ -48,19 +48,22 @@ export function AttractionsConceptSection() {
   return (
     <div className="bg-white">
       {/* Koncepcja i Noclegi — Pure white alternating after lilac RouteMap, mirrors Go Girl's interactive flip-boxes */}
-      <section id="koncepcja" className="gg-section scroll-mt-20 bg-white lg:scroll-mt-[88px]">
+      <section
+        id="koncepcja"
+        className="gg-section scroll-mt-[84px] bg-white sm:scroll-mt-[96px] lg:scroll-mt-[106px]"
+      >
         <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
           <div className="min-w-0 lg:col-span-5">
-            <h2 className="gg-display-title text-[3rem] text-ink sm:text-[4.5rem]">
+            <h2 className="gg-display-title text-[3.2rem] text-ink sm:text-[4.6rem]">
               Koncepcja i noclegi
             </h2>
 
-            <p className="mt-6 font-editorial text-[17px] leading-[1.65] font-light text-ink sm:text-[18px]">
+            <p className="mt-6 font-editorial text-[18px] leading-[1.65] font-normal text-ink sm:text-[19px]">
               Wyjazd w trybie wędrownym — zmieniamy miejsca noclegowe wzdłuż beskidzkiej pętli,
               a Twój bagaż każdego dnia podróżuje busem wsparcia.
             </p>
 
-            <ul className="mt-8 space-y-4 border-t border-hairline pt-7 font-editorial text-[15px] leading-[1.65] font-light text-ink-soft sm:text-[16px]">
+            <ul className="mt-8 space-y-4 border-t border-hairline pt-7 font-editorial text-[16px] leading-[1.65] font-normal text-ink-soft sm:text-[17px]">
               {tripData.conceptPoints.map((point) => (
                 <li key={point} className="flex gap-3.5">
                   <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-plum-accent" />
@@ -79,7 +82,7 @@ export function AttractionsConceptSection() {
                   type="button"
                   onClick={() => toggleFlip(stop.id)}
                   aria-expanded={isFlipped}
-                  className="group relative h-[300px] w-full overflow-hidden rounded-[28px] bg-ink text-left sm:h-[330px]"
+                  className="group relative h-[310px] w-full overflow-hidden rounded-[28px] bg-ink text-left sm:h-[345px]"
                 >
                   <img
                     src={stop.image}
@@ -92,8 +95,8 @@ export function AttractionsConceptSection() {
                   <div
                     className={`absolute inset-0 transition-colors duration-500 ${
                       isFlipped
-                        ? 'bg-ink/82'
-                        : 'bg-gradient-to-t from-black/75 via-black/20 to-transparent group-hover:bg-ink/75'
+                        ? 'bg-ink/86'
+                        : 'bg-gradient-to-t from-black/80 via-black/25 to-transparent group-hover:bg-ink/82'
                     }`}
                   />
 
@@ -103,8 +106,8 @@ export function AttractionsConceptSection() {
                       isFlipped ? 'opacity-0' : 'opacity-100 group-hover:opacity-0'
                     }`}
                   >
-                    <p className="font-ui text-lg leading-snug font-semibold">{stop.title}</p>
-                    <p className="mt-1 font-editorial text-[13px] leading-snug font-light text-white/85">
+                    <p className="font-ui text-[19px] leading-snug font-semibold">{stop.title}</p>
+                    <p className="mt-1.5 font-editorial text-[14px] leading-snug font-normal text-white/90">
                       {stop.caption}
                     </p>
                   </div>
@@ -115,13 +118,13 @@ export function AttractionsConceptSection() {
                       isFlipped ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                     }`}
                   >
-                    <p className="font-ui text-lg leading-snug font-semibold text-lilac-section">
+                    <p className="font-ui text-[19px] leading-snug font-semibold text-lilac-section">
                       {stop.title}
                     </p>
-                    <p className="font-editorial text-[14px] leading-relaxed font-light text-white/92">
+                    <p className="font-editorial text-[15px] leading-[1.58] font-normal text-white/95">
                       {stop.backDetails}
                     </p>
-                    <span className="font-ui text-[11px] tracking-[0.14em] text-white/65 uppercase">
+                    <span className="font-ui text-[12px] tracking-[0.12em] text-white/80 uppercase">
                       {isFlipped ? 'Dotknij, aby wrócić' : 'Szczegóły przystanku'}
                     </span>
                   </div>
@@ -133,13 +136,16 @@ export function AttractionsConceptSection() {
       </section>
 
       {/* Attractions Showcase — Pure White with clean editorial divider */}
-      <section id="atrakcje" className="scroll-mt-20 border-t border-hairline bg-white py-20 lg:scroll-mt-[88px] lg:py-28">
+      <section
+        id="atrakcje"
+        className="scroll-mt-[84px] border-t border-hairline bg-white py-20 sm:scroll-mt-[96px] lg:scroll-mt-[106px] lg:py-28"
+      >
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-6 border-b border-hairline pb-10 md:flex-row md:items-end">
-            <h2 className="gg-display-title text-[3rem] text-ink sm:text-[4.4rem]">
+            <h2 className="gg-display-title text-[3.2rem] text-ink sm:text-[4.5rem]">
               Atrakcje na trasie
             </h2>
-            <p className="max-w-md font-editorial text-[15px] leading-relaxed font-light text-ink-muted sm:text-[16px]">
+            <p className="max-w-md font-editorial text-[16px] leading-relaxed font-normal text-ink-soft sm:text-[17px]">
               Od zabytkowej Pszczyny i Śląskiego Morza po przełęcze Kubalonka, Góra Żar i Salmopol.
             </p>
           </div>
@@ -150,10 +156,10 @@ export function AttractionsConceptSection() {
                 key={attraction}
                 className="flex min-w-0 items-baseline gap-5 border-b border-hairline/80 py-5"
               >
-                <span className="shrink-0 font-display text-2xl tracking-wider text-plum-accent">
+                <span className="shrink-0 font-display text-[26px] tracking-wider text-plum-accent">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span className="font-editorial text-[15px] leading-[1.55] font-normal text-ink-soft sm:text-[16px]">
+                <span className="font-editorial text-[16px] leading-[1.55] font-normal text-ink-soft sm:text-[17px]">
                   {attraction}
                 </span>
               </li>

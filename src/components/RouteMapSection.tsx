@@ -29,16 +29,19 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
   }, [modalMode]);
 
   return (
-    <section id="mapa" className="gg-section scroll-mt-20 bg-lilac-section lg:scroll-mt-[88px]">
+    <section
+      id="mapa"
+      className="gg-section scroll-mt-[84px] bg-lilac-section sm:scroll-mt-[96px] lg:scroll-mt-[106px]"
+    >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
         {/* Centered bilateral header matching Co Cię czeka?, Wyjazd poprowadzi & Zarezerwuj */}
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="gg-display-title text-[3.2rem] text-ink sm:text-[4.6rem]">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="gg-display-title text-[3.4rem] text-ink sm:text-[4.6rem]">
             Mapa trasy i etapy
           </h2>
-          <p className="mt-3 font-editorial text-[15px] leading-relaxed font-light text-ink-soft sm:text-[16px]">
-            Pętla przez Podbeskidzie, Beskid Śląski, Żywiecki i Mały ({tripData.totalDistanceKm} km
-            / {tripData.totalElevationM} m przewyższeń). Kliknij dowolny etap, aby podejrzeć jego
+          <p className="mt-3 font-editorial text-[16px] leading-relaxed font-normal text-ink-soft sm:text-[17px]">
+            Pętla przez Podbeskidzie, Beskid Śląski, Żywiecki i Mały ({tripData.totalDistanceKm}&nbsp;km
+            / {tripData.totalElevationM}&nbsp;m przewyższeń). Kliknij dowolny etap, aby podejrzeć jego
             profil wysokościowy poniżej.
           </p>
         </div>
@@ -59,14 +62,14 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.015]"
               />
-              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 bg-ink/88 px-3.5 py-2 font-ui text-xs font-medium text-white transition-colors group-hover:bg-plum-dark sm:right-4 sm:bottom-4">
+              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 bg-ink/90 px-3.5 py-2 font-ui text-[13px] font-semibold text-white transition-colors group-hover:bg-plum-dark sm:right-4 sm:bottom-4">
                 <Maximize2 className="h-3.5 w-3.5" />
                 Powiększ mapę
               </span>
             </button>
 
             {/* Synced pin legend integrated cleanly into the card footer */}
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 border-t border-hairline px-3 py-3.5 font-ui text-[11.5px] text-ink sm:text-[12px]">
+            <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 border-t border-hairline px-3.5 py-3.5 font-ui text-[13px] text-ink">
               {tripData.routePins.map((pin) => {
                 const pinActive =
                   activeStage.dayNumber === pin.dayNumber ||
@@ -84,7 +87,7 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
                     }`}
                   >
                     <span
-                      className="inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white"
+                      className="inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-full px-1 text-[11.5px] font-bold text-white"
                       style={{ backgroundColor: pin.colorHex }}
                     >
                       {pin.number}
@@ -105,7 +108,7 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
                   key={stage.dayNumber}
                   type="button"
                   onClick={() => setSelectedDayNum(stage.dayNumber)}
-                  className={`flex flex-1 items-center justify-between gap-4 px-5 py-4 text-left transition-colors sm:px-6 ${
+                  className={`flex flex-1 items-center justify-between gap-3 px-5 py-4 text-left transition-colors sm:px-6 ${
                     isSelected ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-lilac-tint'
                   }`}
                 >
@@ -116,26 +119,26 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
                     />
                     <div className="min-w-0 flex-1">
                       <p
-                        className={`font-ui text-[11px] font-semibold tracking-[0.12em] uppercase ${
+                        className={`font-ui text-[12px] font-semibold tracking-[0.1em] uppercase ${
                           isSelected ? 'text-lilac-section' : 'text-plum-dark'
                         }`}
                       >
                         Etap {stage.stageNumber} • Dzień {stage.dayNumber}
                       </p>
-                      <p className="mt-0.5 font-hero text-[17px] leading-snug font-extrabold uppercase sm:text-[19px]">
+                      <p className="mt-0.5 font-hero text-[16.5px] leading-snug font-extrabold uppercase sm:text-[17.5px] 2xl:text-[18.5px]">
                         {stage.shortRoute}
                       </p>
                     </div>
                   </div>
 
                   <div
-                    className={`shrink-0 text-right font-ui text-[13px] ${
-                      isSelected ? 'text-white/90' : 'text-ink-soft'
+                    className={`shrink-0 whitespace-nowrap text-right font-ui text-[14px] ${
+                      isSelected ? 'text-white/95' : 'text-ink-soft'
                     }`}
                   >
-                    <span className="font-semibold">{stage.distanceKm} km</span>
+                    <span className="font-semibold">{stage.distanceKm}&nbsp;km</span>
                     <span className="mx-1.5 opacity-45">/</span>
-                    <span>{stage.elevationGainM} hm</span>
+                    <span>{stage.elevationGainM}&nbsp;hm</span>
                   </div>
                 </button>
               );
@@ -149,33 +152,33 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
             <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
               {/* Stage metadata & direct jump to timeline */}
               <div className="min-w-0 lg:col-span-5">
-                <p className="inline-flex items-center gap-1.5 font-ui text-xs font-semibold tracking-[0.12em] text-plum-dark uppercase">
+                <p className="inline-flex items-center gap-1.5 font-ui text-[13px] font-semibold tracking-[0.1em] text-plum-dark uppercase">
                   <MapPin className="h-3.5 w-3.5" />
                   Profil wybranego etapu • Etap {activeStage.stageNumber}
                 </p>
 
-                <h3 className="mt-1.5 font-hero text-2xl leading-tight font-extrabold text-ink uppercase sm:text-[28px]">
+                <h3 className="mt-1.5 font-hero text-[24px] leading-tight font-extrabold text-ink uppercase sm:text-[28px]">
                   {activeStage.shortRoute}
                 </h3>
 
-                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 font-ui text-[13px] font-medium text-ink">
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 font-ui text-[14px] font-semibold text-ink sm:text-[15px]">
                   <span className="inline-flex items-center gap-1.5">
                     <Route className="h-4 w-4 text-plum-accent" />
-                    {activeStage.distanceKm} km
+                    {activeStage.distanceKm}&nbsp;km
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Mountain className="h-4 w-4 text-plum-accent" />
-                    {activeStage.elevationGainM} m przewyższenia
+                    {activeStage.elevationGainM}&nbsp;m przewyższenia
                   </span>
                 </div>
 
                 {activeStage.elevationRange && (
-                  <p className="mt-1.5 font-editorial text-[13px] font-light text-ink-muted">
+                  <p className="mt-1.5 font-editorial text-[14px] font-normal text-ink-muted">
                     Zakres wysokości: {activeStage.elevationRange}
                   </p>
                 )}
 
-                <p className="mt-4 font-editorial text-[14px] leading-relaxed font-light text-ink-soft">
+                <p className="mt-4 font-editorial text-[15.5px] leading-relaxed font-normal text-ink-soft">
                   {activeStage.highlight}
                 </p>
 
@@ -183,7 +186,7 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
                   <button
                     type="button"
                     onClick={() => onSelectDayFromMap(activeStage.dayNumber)}
-                    className="inline-flex items-center gap-1.5 border-b-2 border-ink pb-0.5 font-ui text-[13px] font-semibold text-ink transition-colors hover:border-plum-accent hover:text-plum-dark"
+                    className="inline-flex items-center gap-1.5 border-b-2 border-ink pb-0.5 font-ui text-[14px] font-semibold text-ink transition-colors hover:border-plum-accent hover:text-plum-dark"
                   >
                     Pełny opis w programie
                     <ArrowUpRight className="h-4 w-4" />
@@ -191,7 +194,7 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
                   <button
                     type="button"
                     onClick={() => setModalMode('elevation')}
-                    className="inline-flex items-center gap-1.5 font-ui text-[13px] font-medium text-ink-muted transition-colors hover:text-plum-dark"
+                    className="inline-flex items-center gap-1.5 font-ui text-[14px] font-semibold text-ink-muted transition-colors hover:text-plum-dark"
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
                     Powiększ profil
@@ -240,10 +243,10 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
           >
             <div className="mb-4 flex items-start justify-between gap-4 border-b border-hairline pb-3">
               <div className="min-w-0">
-                <h3 className="font-hero text-xl font-extrabold text-ink uppercase sm:text-2xl">
+                <h3 className="font-hero text-2xl font-extrabold text-ink uppercase sm:text-[28px]">
                   {modalMode === 'map' ? `Mapa trasy: ${tripData.title}` : activeStage.title}
                 </h3>
-                <p className="font-editorial text-xs font-light text-ink-muted">
+                <p className="mt-0.5 font-editorial text-[15px] font-normal text-ink-muted">
                   {modalMode === 'map'
                     ? `6 etapów • ${tripData.totalDistanceKm} km • ${tripData.totalElevationM} m przewyższeń (Komoot)`
                     : `Etap ${activeStage.stageNumber} • ${activeStage.distanceKm} km • ${activeStage.elevationGainM} hm (${activeStage.elevationRange})`}

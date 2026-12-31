@@ -57,39 +57,39 @@ export function Navbar() {
           : 'bg-lilac-section/96 text-ink backdrop-blur-xs'
       }`}
     >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-2.5 sm:px-6 sm:py-3 lg:px-10">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 2xl:px-10">
         <a
           href="#top"
           aria-label={`${tripData.brandName} — ${tripData.title}`}
-          className="group flex shrink-0 items-center gap-3 transition-opacity hover:opacity-85 sm:gap-4"
+          className="group flex shrink-0 items-center gap-2.5 transition-opacity hover:opacity-85 sm:gap-3.5"
         >
           <img
             src={tripData.brandLogo}
             alt={tripData.brandName}
             width={640}
             height={426}
-            className="h-[52px] w-auto object-contain sm:h-[60px] lg:h-[64px]"
+            className="h-[58px] w-auto object-contain sm:h-[68px] lg:h-[74px]"
           />
           <span
             aria-hidden="true"
-            className="h-8 w-px bg-plum-dark/25 sm:h-9 lg:hidden xl:block"
+            className="h-8 w-px bg-plum-dark/25 sm:h-10 lg:hidden xl:block"
           />
-          <span className="font-display text-[19px] tracking-[0.08em] text-ink uppercase sm:text-[23px] lg:hidden xl:inline xl:text-[25px]">
+          <span className="font-display text-[20px] tracking-[0.06em] text-ink uppercase sm:text-[26px] lg:hidden xl:inline xl:text-[24px] 2xl:text-[28px] 2xl:tracking-[0.08em]">
             Beskidy <span className="text-plum-dark">&amp;</span> Velo Soła
           </span>
         </a>
 
-        <nav aria-label="Nawigacja główna" className="hidden items-center gap-6 lg:flex xl:gap-7">
+        <nav aria-label="Nawigacja główna" className="hidden items-center gap-4 lg:flex xl:gap-5 2xl:gap-6">
           {navLinks.map((link) => {
             const isActive = activeId === link.id;
             return (
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative py-1 font-editorial text-[13px] tracking-[0.12em] uppercase transition-colors ${
+                className={`relative whitespace-nowrap py-1 font-editorial text-[14px] tracking-[0.06em] uppercase transition-colors 2xl:text-[15px] 2xl:tracking-[0.08em] ${
                   isActive
                     ? 'font-semibold text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:bg-plum-dark'
-                    : 'font-normal text-ink-soft hover:text-ink'
+                    : 'font-medium text-ink-soft hover:text-ink'
                 }`}
               >
                 {link.label}
@@ -98,7 +98,7 @@ export function Navbar() {
           })}
           <a
             href="#rezerwacja"
-            className="ml-2 bg-ink px-5 py-2.5 font-hero text-[13px] font-extrabold tracking-[0.12em] text-white uppercase transition-colors hover:bg-plum-dark"
+            className="ml-1.5 whitespace-nowrap bg-ink px-4 py-3 font-hero text-[14px] font-extrabold tracking-[0.08em] text-white uppercase transition-colors hover:bg-plum-dark xl:px-5 2xl:text-[15px]"
           >
             Zarezerwuj
           </a>
@@ -124,8 +124,8 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className={`border-b border-hairline/70 pb-3 font-editorial text-sm tracking-[0.12em] uppercase transition-colors ${
-                  activeId === link.id ? 'font-semibold text-plum-dark' : 'font-normal text-ink'
+                className={`border-b border-hairline/70 pb-3.5 font-editorial text-[16px] tracking-[0.1em] uppercase transition-colors ${
+                  activeId === link.id ? 'font-semibold text-plum-dark' : 'font-medium text-ink'
                 }`}
               >
                 {link.label}
@@ -134,7 +134,7 @@ export function Navbar() {
             <a
               href="#rezerwacja"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-block bg-ink px-6 py-3.5 text-center font-hero text-sm font-extrabold tracking-[0.12em] text-white uppercase"
+              className="mt-2 inline-block bg-ink px-6 py-4 text-center font-hero text-[16px] font-extrabold tracking-[0.1em] text-white uppercase"
             >
               Zarezerwuj miejsce
             </a>

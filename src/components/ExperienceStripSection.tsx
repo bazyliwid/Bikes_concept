@@ -19,11 +19,11 @@ export function ExperienceStripSection() {
             <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/65 transition-all duration-700 group-hover:from-black/55 group-hover:via-black/25 group-hover:to-black/75" />
 
             <div className="relative z-10 flex h-full flex-col justify-between p-8 text-white sm:p-11">
-              <h3 className="max-w-[16ch] font-ui text-[28px] leading-[1.18] font-semibold tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)] sm:text-[34px]">
+              <h3 className="max-w-[16ch] font-ui text-[28px] leading-[1.16] font-semibold tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] sm:text-[34px]">
                 {pillar.title}
               </h3>
 
-              <p className="max-w-xs translate-y-2 font-editorial text-[15px] font-light text-white/90 opacity-90 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+              <p className="max-w-sm translate-y-2 font-editorial text-[16px] leading-snug font-normal text-white/95 opacity-95 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:text-[17px]">
                 {pillar.subtitle}
               </p>
             </div>
