@@ -63,7 +63,7 @@ export const tripData: TripData = {
     },
     {
       id: 'accommodation',
-      title: 'SPANKO',
+      title: 'NOCLEGI',
       primaryValue: '8\u00A0dni / 7\u00A0nocy',
       details: ['Hotele i\u00A0pensjonaty', 'Pokoje 2-osobowe'],
       icon: 'bed',
@@ -304,6 +304,10 @@ export const tripData: TripData = {
     },
   ],
   routeMapImage: '/images/route-map-komoot.png',
+  komootEmbedUrl:
+    'https://www.komoot.com/collection/4752226/-beskid-slaski-velo-soa/embed?share_token=a795IVa5DBYgZx30Hw54FnMuJyY9CDNHnIuM19614G1hJgNH51&hl=pl&layout=map',
+  komootCollectionUrl:
+    'https://www.komoot.com/collection/4752226/-beskid-slaski-velo-soa?share_token=a795IVa5DBYgZx30Hw54FnMuJyY9CDNHnIuM19614G1hJgNH51',
   routePins: [
     { number: '1', name: 'Pszczyna', stageLabel: 'Start wyprawy & Etap 1 (65 km)', dayNumber: 2, colorHex: '#1D63D5' },
     { number: '2', name: 'Ustroń Jaszowiec', stageLabel: 'Etap 2 (50 km) & Meta Etapu 6', dayNumber: 3, colorHex: '#C23321' },

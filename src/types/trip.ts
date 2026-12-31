@@ -104,6 +104,8 @@ export interface TripData {
   hourlySchedule: HourlyScheduleItem[];
   days: TripDay[];
   routeMapImage: string;
+  komootEmbedUrl: string;
+  komootCollectionUrl: string;
   routePins: RoutePin[];
   attractions: string[];
   included: string[];

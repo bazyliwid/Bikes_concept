@@ -1,12 +1,41 @@
-import { BedDouble, Bus, Car, Mountain, Route, Utensils } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { Bus, Car, Mountain, Route, Utensils } from 'lucide-react';
 import { tripData } from '../data/trip';
 import type { HighlightIconKey } from '../types/trip';
 
-const iconMap: Record<HighlightIconKey, typeof Route> = {
+function SleepingBedIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Bed frame (headboard, mattress rail, footboard) */}
+      <path d="M2.5 10.5v10.5" />
+      <path d="M2.5 18.5h19" />
+      <path d="M21.5 15v6" />
+      {/* Sleeping person (head and curved blanket) */}
+      <circle cx="6.3" cy="15.4" r="1.6" />
+      <path d="M10 18.5v-4.5h6.8a2.7 2.7 0 0 1 2.7 2.7v1.8" />
+      {/* Ascending Zzz sleep marks */}
+      <path d="M7.5 9.3h2.1l-2.1 2.1h2.1" />
+      <path d="M11.3 6.5l2.8-0.5-2.3 3.4 2.8-0.5" />
+      <path d="M16.5 3.1l4.1 0.5-4.5 3.7 4.1 0.5" />
+    </svg>
+  );
+}
+
+const iconMap: Record<HighlightIconKey, ComponentType<{ className?: string }>> = {
   route: Route,
   mountain: Mountain,
   bus: Bus,
-  bed: BedDouble,
+  bed: SleepingBedIcon,
   utensils: Utensils,
   car: Car,
 };

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, MapPin, Maximize2, Mountain, Route, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, MapPin, Maximize2, Mountain, Route, X } from 'lucide-react';
 import { tripData } from '../data/trip';
 
 interface RouteMapSectionProps {
@@ -10,6 +10,7 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
   const ridingStages = tripData.days.filter((d) => Boolean(d.stageNumber));
   const [selectedDayNum, setSelectedDayNum] = useState<number>(ridingStages[0]?.dayNumber ?? 2);
   const [modalMode, setModalMode] = useState<'map' | 'elevation' | null>(null);
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   const activeStage =
     ridingStages.find((d) => d.dayNumber === selectedDayNum) ?? ridingStages[0];
@@ -41,35 +42,37 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
           </h2>
           <p className="mt-3 font-editorial text-[16px] leading-relaxed font-normal text-ink-soft sm:text-[17px]">
             Pętla przez Podbeskidzie, Beskid Śląski, Żywiecki i Mały ({tripData.totalDistanceKm}&nbsp;km
-            / {tripData.totalElevationM}&nbsp;m przewyższeń). Kliknij dowolny etap, aby podejrzeć jego
-            profil wysokościowy poniżej.
+            / {tripData.totalElevationM}&nbsp;m przewyższeń). Przybliżaj i przesuwaj interaktywną
+            mapę Komoot lub kliknij dowolny etap, aby podejrzeć jego profil wysokościowy poniżej.
           </p>
         </div>
 
         {/* ROW 1: Strictly symmetrical 50 / 50 equal-height Map Card + 6-Stage Switcher Card */}
         <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:items-stretch">
-          {/* LEFT 6 COLS: Framed Komoot Map + synced pin legend strip */}
+          {/* LEFT 6 COLS: Interactive Komoot Embed Map + synced pin legend & action strip */}
           <div className="flex min-w-0 flex-col border border-ink/15 bg-white lg:col-span-6">
-            <button
-              type="button"
-              onClick={() => setModalMode('map')}
-              aria-label="Powiększ mapę trasy Beskidy & Velo Soła"
-              className="group relative flex flex-1 cursor-zoom-in items-center justify-center overflow-hidden bg-white text-left"
-            >
-              <img
-                src={tripData.routeMapImage}
-                alt="Mapa pętli Beskidy & Velo Soła (Komoot)"
+            <div className="relative min-h-[440px] w-full flex-1 overflow-hidden bg-lilac-tint/30 sm:min-h-[520px] lg:min-h-[540px]">
+              {!mapLoaded && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center">
+                  <span className="font-ui text-[13.5px] font-medium text-ink-muted">
+                    Ładowanie interaktywnej mapy Komoot…
+                  </span>
+                </div>
+              )}
+              <iframe
+                src={tripData.komootEmbedUrl}
+                title={`Interaktywna mapa trasy ${tripData.title} (Komoot)`}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.015]"
+                scrolling="no"
+                allow="fullscreen"
+                allowFullScreen
+                onLoad={() => setMapLoaded(true)}
+                className="absolute inset-0 h-full w-full border-0"
               />
-              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 bg-ink/90 px-3.5 py-2 font-ui text-[13px] font-semibold text-white transition-colors group-hover:bg-plum-dark sm:right-4 sm:bottom-4">
-                <Maximize2 className="h-3.5 w-3.5" />
-                Powiększ mapę
-              </span>
-            </button>
+            </div>
 
             {/* Synced pin legend integrated cleanly into the card footer */}
-            <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 border-t border-hairline px-3.5 py-3.5 font-ui text-[13px] text-ink">
+            <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 border-t border-hairline px-3.5 py-3 font-ui text-[13px] text-ink">
               {tripData.routePins.map((pin) => {
                 const pinActive =
                   activeStage.dayNumber === pin.dayNumber ||
@@ -96,6 +99,27 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
                   </button>
                 );
               })}
+            </div>
+
+            {/* Map actions bar: fullscreen modal & direct Komoot collection link */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline/70 bg-lilac-tint/35 px-4 py-2.5 font-ui text-[13px]">
+              <button
+                type="button"
+                onClick={() => setModalMode('map')}
+                className="inline-flex items-center gap-1.5 font-semibold text-ink transition-colors hover:text-plum-dark"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+                Powiększ mapę
+              </button>
+              <a
+                href={tripData.komootCollectionUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-plum-dark transition-colors hover:text-ink"
+              >
+                Otwórz w Komoot
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
@@ -252,22 +276,40 @@ export function RouteMapSection({ onSelectDayFromMap }: RouteMapSectionProps) {
                     : `Etap ${activeStage.stageNumber} • ${activeStage.distanceKm} km • ${activeStage.elevationGainM} hm (${activeStage.elevationRange})`}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setModalMode(null)}
-                aria-label="Zamknij podgląd"
-                className="flex h-10 w-10 shrink-0 items-center justify-center border border-hairline text-ink transition-colors hover:bg-ink hover:text-white"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <div className="flex shrink-0 items-center gap-2.5">
+                {modalMode === 'map' && (
+                  <a
+                    href={tripData.komootCollectionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center gap-1.5 border border-ink px-3.5 font-ui text-[13px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+                  >
+                    Otwórz w Komoot
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setModalMode(null)}
+                  aria-label="Zamknij podgląd"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center border border-hairline text-ink transition-colors hover:bg-ink hover:text-white"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
 
             {modalMode === 'map' ? (
-              <img
-                src={tripData.routeMapImage}
-                alt="Powiększona mapa trasy Beskidy & Velo Soła"
-                className="mx-auto h-auto max-h-[76vh] w-auto object-contain"
-              />
+              <div className="relative h-[74vh] min-h-[420px] w-full overflow-hidden border border-hairline bg-lilac-tint/30">
+                <iframe
+                  src={tripData.komootEmbedUrl}
+                  title={`Powiększona mapa trasy ${tripData.title} (Komoot)`}
+                  scrolling="no"
+                  allow="fullscreen"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
             ) : (
               activeStage.elevationSvg && (
                 <img
