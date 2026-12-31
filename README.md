@@ -103,6 +103,21 @@ docker run --rm -p 8080:80 beskidy-velo-sola
 
 ---
 
+## Git & Branching Workflow
+
+- **Windows devices -> `artur` branch only:** Any commits and pushes made from a Windows device must go to the **`artur`** branch (`origin/artur`), **never directly to `main`**. This keeps `main` clean so changes made on Windows can be reviewed and merged into `main` later.
+- **Syncing & pushing from Windows:**
+  ```bash
+  git checkout artur
+  git fetch origin
+  git merge origin/main
+  # after committing changes:
+  git push -u origin artur
+  ```
+- **Windows PowerShell note:** If PowerShell script execution policy blocks `npm` (`npm.ps1`), use `npm.cmd` instead (for example `npm.cmd run dev` or `npm.cmd run build`).
+
+---
+
 ## Implementation Status
 
 ### Stage 1 — Project Scaffolding & Design System (Done)
