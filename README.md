@@ -142,3 +142,7 @@ docker run --rm -p 8080:80 beskidy-velo-sola
 ### Stage 5 — Containerization (Done) & Post-Prototype Roadmap
 - Added multi-stage `Dockerfile` (`node:22-alpine` → `nginx:1.27-alpine`), `nginx.conf` (gzip, asset caching, SPA fallback, `/healthz`), `.dockerignore`, and `docker-compose.yml`.
 - **Next iteration (deferred per client direction):** Replace the Komoot route overview image in `RouteMapSection.tsx` with a live interactive map (Komoot embed/API evaluation or Leaflet/MapLibre + GPX tracks).
+
+### Future Scaling — Multi-Site Media & Repo Size (For Later)
+- When the project expands to multiple tour websites with additional raw photo folders and reference link files, **media storage and Git repository size management will be addressed in a later iteration** (not blocking initial content creation).
+- Planned considerations for later: avoiding large raw photo bloat in Git (and GitHub's 100 MB per-file limit) by segregating web-optimized assets per tour (e.g., `public/images/<trip>/`) and deciding whether raw source folders should be excluded via `.gitignore` or stored externally (e.g., cloud storage / Git LFS) before merging into `main`.
